@@ -1,12 +1,12 @@
 openapi: 3.0.1
 info:
-  title: SDK.Api
+  title: Ecom SDK  API
   version: v1
 paths:
   /initialize:
     post:
       tags:
-        - SdkApi
+        - Payments
       summary: Initializes a new transaction session.
       requestBody:
         description: Request body to initialize a transaction.
@@ -15,15 +15,139 @@ paths:
           application/json-patch+json:
             schema:
               $ref: '#/components/schemas/InitializeRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 100.50
+                currency: 'USD'
+                countryCode: 'US'
+                requestType: 1 # Sale
+                entryMode: 4 # Contactless
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 123
+                token: 'sample-payment-token-123'
+                merchantRequestId: 'MR12345'
+                transactionId: 'TRN67890'
+                transactionTimeUtc: '2025-08-28T10:00:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'MACHINE001'
+              validationKey: 'VALIDKEY123'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'john.doe@example.com'
+                cardHolderUniqId: 'CH123456'
+                brand: 'Visa'
+              additionalInfo:
+                additionalData: '{"campaign":"summer_promo"}'
+                additionalReceiptData: 'Thank you for your purchase!'
+              browserInfo: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.88 Safari/537.36'
           application/json:
             schema:
               $ref: '#/components/schemas/InitializeRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 100.50
+                currency: 'USD'
+                countryCode: 'US'
+                requestType: 1 # Sale
+                entryMode: 4 # Contactless
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 123
+                token: 'sample-payment-token-123'
+                merchantRequestId: 'MR12345'
+                transactionId: 'TRN67890'
+                transactionTimeUtc: '2025-08-28T10:00:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'MACHINE001'
+              validationKey: 'VALIDKEY123'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'john.doe@example.com'
+                cardHolderUniqId: 'CH123456'
+                brand: 'Visa'
+              additionalInfo:
+                additionalData: '{"campaign":"summer_promo"}'
+                additionalReceiptData: 'Thank you for your purchase!'
+              browserInfo: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.88 Safari/537.36'
           text/json:
             schema:
               $ref: '#/components/schemas/InitializeRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 100.50
+                currency: 'USD'
+                countryCode: 'US'
+                requestType: 1 # Sale
+                entryMode: 4 # Contactless
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 123
+                token: 'sample-payment-token-123'
+                merchantRequestId: 'MR12345'
+                transactionId: 'TRN67890'
+                transactionTimeUtc: '2025-08-28T10:00:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'MACHINE001'
+              validationKey: 'VALIDKEY123'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'john.doe@example.com'
+                cardHolderUniqId: 'CH123456'
+                brand: 'Visa'
+              additionalInfo:
+                additionalData: '{"campaign":"summer_promo"}'
+                additionalReceiptData: 'Thank you for your purchase!'
+              browserInfo: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.88 Safari/537.36'
           application/*+json:
             schema:
               $ref: '#/components/schemas/InitializeRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 100.50
+                currency: 'USD'
+                countryCode: 'US'
+                requestType: 1 # Sale
+                entryMode: 4 # Contactless
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 123
+                token: 'sample-payment-token-123'
+                merchantRequestId: 'MR12345'
+                transactionId: 'TRN67890'
+                transactionTimeUtc: '2025-08-28T10:00:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'MACHINE001'
+              validationKey: 'VALIDKEY123'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'john.doe@example.com'
+                cardHolderUniqId: 'CH123456'
+                brand: 'Visa'
+              additionalInfo:
+                additionalData: '{"campaign":"summer_promo"}'
+                additionalReceiptData: 'Thank you for your purchase!'
+              browserInfo: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/100.0.4896.88 Safari/537.36'
       responses:
         '200':
           description: Successful initialization response.
@@ -31,16 +155,91 @@ paths:
             text/plain:
               schema:
                 $ref: '#/components/schemas/InitializeResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Session initialized successfully.'
+                  customDeclineCode: null
+                paymentInfo:
+                  amount: 100.50
+                  authAmount: 0.00
+                  currency: 'USD'
+                  nayaxTokenId: null
+                  siteId: 123
+                  providerTransactionId: 'PAYPROV123'
+                  providerExternalData: '{"externalRef":"XYZ789"}'
+                  decimalPlace: 2
+                sessionInfo:
+                  nayaxSessionId: 'NYXSES001'
+                  externalSessionId: 'EXTSES001'
+                  expirationDate: '2025-08-28T11:00:00Z'
+                  additionalSessionData: null
+                appInfo:
+                  providerCredentials:
+                    api_key: 'abcde12345'
+                  billingProviderId: 1
+                  appVersion: '1.0.0'
             application/json:
               schema:
                 $ref: '#/components/schemas/InitializeResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Session initialized successfully.'
+                  customDeclineCode: null
+                paymentInfo:
+                  amount: 100.50
+                  authAmount: 0.00
+                  currency: 'USD'
+                  nayaxTokenId: null
+                  siteId: 123
+                  providerTransactionId: 'PAYPROV123'
+                  providerExternalData: '{"externalRef":"XYZ789"}'
+                  decimalPlace: 2
+                sessionInfo:
+                  nayaxSessionId: 'NYXSES001'
+                  externalSessionId: 'EXTSES001'
+                  expirationDate: '2025-08-28T11:00:00Z'
+                  additionalSessionData: null
+                appInfo:
+                  providerCredentials:
+                    api_key: 'abcde12345'
+                  billingProviderId: 1
+                  appVersion: '1.0.0'
             text/json:
               schema:
                 $ref: '#/components/schemas/InitializeResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Session initialized successfully.'
+                  customDeclineCode: null
+                paymentInfo:
+                  amount: 100.50
+                  authAmount: 0.00
+                  currency: 'USD'
+                  nayaxTokenId: null
+                  siteId: 123
+                  providerTransactionId: 'PAYPROV123'
+                  providerExternalData: '{"externalRef":"XYZ789"}'
+                  decimalPlace: 2
+                sessionInfo:
+                  nayaxSessionId: 'NYXSES001'
+                  externalSessionId: 'EXTSES001'
+                  expirationDate: '2025-08-28T11:00:00Z'
+                  additionalSessionData: null
+                appInfo:
+                  providerCredentials:
+                    api_key: 'abcde12345'
+                  billingProviderId: 1
+                  appVersion: '1.0.0'
   /charge-token:
     post:
       tags:
-        - SdkApi
+        - Payments
       summary: Charges a token for a transaction.
       requestBody:
         description: Request body to charge a token.
@@ -49,15 +248,175 @@ paths:
           application/json-patch+json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 50.00
+                currency: 'EUR'
+                countryCode: 'DE'
+                requestType: 1 # Sale
+                entryMode: 3 # Chip
+                tokenModel: 1 # Permanent
+                platform: 2 # Mobile
+                isStoredCard: true
+                cvc: null
+                token: 'tok_abcdef123456'
+                merchantRequestId: 'MR67890'
+                transactionId: 'TRN11223'
+                transactionTimeUtc: '2025-08-28T10:05:00Z'
+                isSaveTokenWithoutConsent: true
+              machineInfo:
+                machineId: 'MOBILEAPP001'
+              validationKey: 'VALIDKEY456'
+              cardHolderInfo:
+                cardholderCountry: 'DE'
+                paymentPageLan: 'de-DE'
+                cardholderEmail: 'jane.doe@example.com'
+                cardHolderUniqId: 'CH789012'
+                brand: 'Mastercard'
+              additionalInfo:
+                additionalData: '{"promo_code":"SAVE10"}'
+                additionalReceiptData: 'Discount applied!'
+              originalTransactionId: 0
+              paymentInfo:
+                amount: 50.00
+                authAmount: 50.00
+                currency: 'EUR'
+                nayaxTokenId: 'NYXTOK001'
+                siteId: 456
+                providerTransactionId: 'PAYPROV456'
+                providerExternalData: null
+                decimalPlace: 2
           application/json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 50.00
+                currency: 'EUR'
+                countryCode: 'DE'
+                requestType: 1 # Sale
+                entryMode: 3 # Chip
+                tokenModel: 1 # Permanent
+                platform: 2 # Mobile
+                isStoredCard: true
+                cvc: null
+                token: 'tok_abcdef123456'
+                merchantRequestId: 'MR67890'
+                transactionId: 'TRN11223'
+                transactionTimeUtc: '2025-08-28T10:05:00Z'
+                isSaveTokenWithoutConsent: true
+              machineInfo:
+                machineId: 'MOBILEAPP001'
+              validationKey: 'VALIDKEY456'
+              cardHolderInfo:
+                cardholderCountry: 'DE'
+                paymentPageLan: 'de-DE'
+                cardholderEmail: 'jane.doe@example.com'
+                cardHolderUniqId: 'CH789012'
+                brand: 'Mastercard'
+              additionalInfo:
+                additionalData: '{"promo_code":"SAVE10"}'
+                additionalReceiptData: 'Discount applied!'
+              originalTransactionId: 0
+              paymentInfo:
+                amount: 50.00
+                authAmount: 50.00
+                currency: 'EUR'
+                nayaxTokenId: 'NYXTOK001'
+                siteId: 456
+                providerTransactionId: 'PAYPROV456'
+                providerExternalData: null
+                decimalPlace: 2
           text/json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 50.00
+                currency: 'EUR'
+                countryCode: 'DE'
+                requestType: 1 # Sale
+                entryMode: 3 # Chip
+                tokenModel: 1 # Permanent
+                platform: 2 # Mobile
+                isStoredCard: true
+                cvc: null
+                token: 'tok_abcdef123456'
+                merchantRequestId: 'MR67890'
+                transactionId: 'TRN11223'
+                transactionTimeUtc: '2025-08-28T10:05:00Z'
+                isSaveTokenWithoutConsent: true
+              machineInfo:
+                machineId: 'MOBILEAPP001'
+              validationKey: 'VALIDKEY456'
+              cardHolderInfo:
+                cardholderCountry: 'DE'
+                paymentPageLan: 'de-DE'
+                cardholderEmail: 'jane.doe@example.com'
+                cardHolderUniqId: 'CH789012'
+                brand: 'Mastercard'
+              additionalInfo:
+                additionalData: '{"promo_code":"SAVE10"}'
+                additionalReceiptData: 'Discount applied!'
+              originalTransactionId: 0
+              paymentInfo:
+                amount: 50.00
+                authAmount: 50.00
+                currency: 'EUR'
+                nayaxTokenId: 'NYXTOK001'
+                siteId: 456
+                providerTransactionId: 'PAYPROV456'
+                providerExternalData: null
+                decimalPlace: 2
           application/*+json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: 'https://example.com/redirect'
+                amount: 50.00
+                currency: 'EUR'
+                countryCode: 'DE'
+                requestType: 1 # Sale
+                entryMode: 3 # Chip
+                tokenModel: 1 # Permanent
+                platform: 2 # Mobile
+                isStoredCard: true
+                cvc: null
+                token: 'tok_abcdef123456'
+                merchantRequestId: 'MR67890'
+                transactionId: 'TRN11223'
+                transactionTimeUtc: '2025-08-28T10:05:00Z'
+                isSaveTokenWithoutConsent: true
+              machineInfo:
+                machineId: 'MOBILEAPP001'
+              validationKey: 'VALIDKEY456'
+              cardHolderInfo:
+                cardholderCountry: 'DE'
+                paymentPageLan: 'de-DE'
+                cardholderEmail: 'jane.doe@example.com'
+                cardHolderUniqId: 'CH789012'
+                brand: 'Mastercard'
+              additionalInfo:
+                additionalData: '{"promo_code":"SAVE10"}'
+                additionalReceiptData: 'Discount applied!'
+              originalTransactionId: 0
+              paymentInfo:
+                amount: 50.00
+                authAmount: 50.00
+                currency: 'EUR'
+                nayaxTokenId: 'NYXTOK001'
+                siteId: 456
+                providerTransactionId: 'PAYPROV456'
+                providerExternalData: null
+                decimalPlace: 2
       responses:
         '200':
           description: Successful token charge response.
@@ -65,16 +424,112 @@ paths:
             text/plain:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token charged successfully.'
+                  customDeclineCode: null
+                basicInfo:
+                  sessionExpiration: '2025-12-31T23:59:59Z'
+                  redirectURL: 'https://example.com/redirect'
+                  amount: 50.00
+                  currency: 'EUR'
+                  countryCode: 'DE'
+                  requestType: 1 # Sale
+                  entryMode: 3 # Chip
+                  tokenModel: 1 # Permanent
+                  platform: 2 # Mobile
+                  isStoredCard: true
+                  cvc: null
+                  token: 'tok_abcdef123456'
+                  merchantRequestId: 'MR67890'
+                  transactionId: 'TRN11223'
+                  transactionTimeUtc: '2025-08-28T10:05:00Z'
+                  isSaveTokenWithoutConsent: true
+                paymentInfo:
+                  amount: 50.00
+                  authAmount: 50.00
+                  currency: 'EUR'
+                  nayaxTokenId: 'NYXTOK001'
+                  siteId: 456
+                  providerTransactionId: 'PAYPROV456'
+                  providerExternalData: null
+                  decimalPlace: 2
             application/json:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token charged successfully.'
+                  customDeclineCode: null
+                basicInfo:
+                  sessionExpiration: '2025-12-31T23:59:59Z'
+                  redirectURL: 'https://example.com/redirect'
+                  amount: 50.00
+                  currency: 'EUR'
+                  countryCode: 'DE'
+                  requestType: 1 # Sale
+                  entryMode: 3 # Chip
+                  tokenModel: 1 # Permanent
+                  platform: 2 # Mobile
+                  isStoredCard: true
+                  cvc: null
+                  token: 'tok_abcdef123456'
+                  merchantRequestId: 'MR67890'
+                  transactionId: 'TRN11223'
+                  transactionTimeUtc: '2025-08-28T10:05:00Z'
+                  isSaveTokenWithoutConsent: true
+                paymentInfo:
+                  amount: 50.00
+                  authAmount: 50.00
+                  currency: 'EUR'
+                  nayaxTokenId: 'NYXTOK001'
+                  siteId: 456
+                  providerTransactionId: 'PAYPROV456'
+                  providerExternalData: null
+                  decimalPlace: 2
             text/json:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token charged successfully.'
+                  customDeclineCode: null
+                basicInfo:
+                  sessionExpiration: '2025-12-31T23:59:59Z'
+                  redirectURL: 'https://example.com/redirect'
+                  amount: 50.00
+                  currency: 'EUR'
+                  countryCode: 'DE'
+                  requestType: 1 # Sale
+                  entryMode: 3 # Chip
+                  tokenModel: 1 # Permanent
+                  platform: 2 # Mobile
+                  isStoredCard: true
+                  cvc: null
+                  token: 'tok_abcdef123456'
+                  merchantRequestId: 'MR67890'
+                  transactionId: 'TRN11223'
+                  transactionTimeUtc: '2025-08-28T10:05:00Z'
+                  isSaveTokenWithoutConsent: true
+                paymentInfo:
+                  amount: 50.00
+                  authAmount: 50.00
+                  currency: 'EUR'
+                  nayaxTokenId: 'NYXTOK001'
+                  siteId: 456
+                  providerTransactionId: 'PAYPROV456'
+                  providerExternalData: null
+                  decimalPlace: 2
   /close-transaction:
     post:
       tags:
-        - SdkApi
+        - Payments
       summary: Closes an existing transaction.
       requestBody:
         description: Request body to close a transaction.
@@ -83,15 +538,147 @@ paths:
           application/json-patch+json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: 25.00
+                currency: 'GBP'
+                countryCode: 'UK'
+                requestType: 3 # Void
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: null
+                token: null
+                merchantRequestId: 'MRCLOSE01'
+                transactionId: 'TRN99887'
+                transactionTimeUtc: '2025-08-28T10:10:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'POS001'
+              validationKey: 'CLOSEKEY789'
+              cardHolderInfo: null
+              additionalInfo: null
+              originalTransactionId: 11223
+              paymentInfo:
+                amount: 25.00
+                authAmount: 25.00
+                currency: 'GBP'
+                nayaxTokenId: null
+                siteId: 789
+                providerTransactionId: 'PROVTRN445'
+                providerExternalData: null
+                decimalPlace: 2
           application/json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: 25.00
+                currency: 'GBP'
+                countryCode: 'UK'
+                requestType: 3 # Void
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: null
+                token: null
+                merchantRequestId: 'MRCLOSE01'
+                transactionId: 'TRN99887'
+                transactionTimeUtc: '2025-08-28T10:10:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'POS001'
+              validationKey: 'CLOSEKEY789'
+              cardHolderInfo: null
+              additionalInfo: null
+              originalTransactionId: 11223
+              paymentInfo:
+                amount: 25.00
+                authAmount: 25.00
+                currency: 'GBP'
+                nayaxTokenId: null
+                siteId: 789
+                providerTransactionId: 'PROVTRN445'
+                providerExternalData: null
+                decimalPlace: 2
           text/json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: 25.00
+                currency: 'GBP'
+                countryCode: 'UK'
+                requestType: 3 # Void
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: null
+                token: null
+                merchantRequestId: 'MRCLOSE01'
+                transactionId: 'TRN99887'
+                transactionTimeUtc: '2025-08-28T10:10:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'POS001'
+              validationKey: 'CLOSEKEY789'
+              cardHolderInfo: null
+              additionalInfo: null
+              originalTransactionId: 11223
+              paymentInfo:
+                amount: 25.00
+                authAmount: 25.00
+                currency: 'GBP'
+                nayaxTokenId: null
+                siteId: 789
+                providerTransactionId: 'PROVTRN445'
+                providerExternalData: null
+                decimalPlace: 2
           application/*+json:
             schema:
               $ref: '#/components/schemas/TransactionRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: 25.00
+                currency: 'GBP'
+                countryCode: 'UK'
+                requestType: 3 # Void
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: null
+                token: null
+                merchantRequestId: 'MRCLOSE01'
+                transactionId: 'TRN99887'
+                transactionTimeUtc: '2025-08-28T10:10:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'POS001'
+              validationKey: 'CLOSEKEY789'
+              cardHolderInfo: null
+              additionalInfo: null
+              originalTransactionId: 11223
+              paymentInfo:
+                amount: 25.00
+                authAmount: 25.00
+                currency: 'GBP'
+                nayaxTokenId: null
+                siteId: 789
+                providerTransactionId: 'PROVTRN445'
+                providerExternalData: null
+                decimalPlace: 2
       responses:
         '200':
           description: Successful transaction closure response.
@@ -99,16 +686,112 @@ paths:
             text/plain:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Transaction closed successfully.'
+                  customDeclineCode: null
+                basicInfo:
+                  sessionExpiration: '2025-12-31T23:59:59Z'
+                  redirectURL: null
+                  amount: 25.00
+                  currency: 'GBP'
+                  countryCode: 'UK'
+                  requestType: 3 # Void
+                  entryMode: 0 # Undefined
+                  tokenModel: 0 # Undefined
+                  platform: 1 # Web
+                  isStoredCard: false
+                  cvc: null
+                  token: null
+                  merchantRequestId: 'MRCLOSE01'
+                  transactionId: 'TRN99887'
+                  transactionTimeUtc: '2025-08-28T10:10:00Z'
+                  isSaveTokenWithoutConsent: false
+                paymentInfo:
+                  amount: 25.00
+                  authAmount: 25.00
+                  currency: 'GBP'
+                  nayaxTokenId: null
+                  siteId: 789
+                  providerTransactionId: 'PROVTRN445'
+                  providerExternalData: null
+                  decimalPlace: 2
             application/json:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Transaction closed successfully.'
+                  customDeclineCode: null
+                basicInfo:
+                  sessionExpiration: '2025-12-31T23:59:59Z'
+                  redirectURL: null
+                  amount: 25.00
+                  currency: 'GBP'
+                  countryCode: 'UK'
+                  requestType: 3 # Void
+                  entryMode: 0 # Undefined
+                  tokenModel: 0 # Undefined
+                  platform: 1 # Web
+                  isStoredCard: false
+                  cvc: null
+                  token: null
+                  merchantRequestId: 'MRCLOSE01'
+                  transactionId: 'TRN99887'
+                  transactionTimeUtc: '2025-08-28T10:10:00Z'
+                  isSaveTokenWithoutConsent: false
+                paymentInfo:
+                  amount: 25.00
+                  authAmount: 25.00
+                  currency: 'GBP'
+                  nayaxTokenId: null
+                  siteId: 789
+                  providerTransactionId: 'PROVTRN445'
+                  providerExternalData: null
+                  decimalPlace: 2
             text/json:
               schema:
                 $ref: '#/components/schemas/TransactionResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Transaction closed successfully.'
+                  customDeclineCode: null
+                basicInfo:
+                  sessionExpiration: '2025-12-31T23:59:59Z'
+                  redirectURL: null
+                  amount: 25.00
+                  currency: 'GBP'
+                  countryCode: 'UK'
+                  requestType: 3 # Void
+                  entryMode: 0 # Undefined
+                  tokenModel: 0 # Undefined
+                  platform: 1 # Web
+                  isStoredCard: false
+                  cvc: null
+                  token: null
+                  merchantRequestId: 'MRCLOSE01'
+                  transactionId: 'TRN99887'
+                  transactionTimeUtc: '2025-08-28T10:10:00Z'
+                  isSaveTokenWithoutConsent: false
+                paymentInfo:
+                  amount: 25.00
+                  authAmount: 25.00
+                  currency: 'GBP'
+                  nayaxTokenId: null
+                  siteId: 789
+                  providerTransactionId: 'PROVTRN445'
+                  providerExternalData: null
+                  decimalPlace: 2
   /get-card-token:
     post:
       tags:
-        - SdkApi
+        - Management
       summary: Retrieves a card token.
       requestBody:
         description: Request body to get a card token.
@@ -117,15 +800,155 @@ paths:
           application/json-patch+json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 6 # Tokenization
+                entryMode: 1 # Manual
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 456
+                token: null
+                merchantRequestId: 'MRTOKENREQ01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:15:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'WEBUI001'
+              validationKey: 'TOKENKEY101'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'cardholder@example.com'
+                cardHolderUniqId: 'CUST001'
+                brand: null
+              tokenInfo:
+                nayaxTokenId: null
+                cardBin: '411111'
+                cardFinalDigits: '1111'
+                expiryDate: '12/28'
+                brand: 'Visa'
+                tokenStatus: 0 # Undefined
+                actorId: null
           application/json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 6 # Tokenization
+                entryMode: 1 # Manual
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 456
+                token: null
+                merchantRequestId: 'MRTOKENREQ01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:15:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'WEBUI001'
+              validationKey: 'TOKENKEY101'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'cardholder@example.com'
+                cardHolderUniqId: 'CUST001'
+                brand: null
+              tokenInfo:
+                nayaxTokenId: null
+                cardBin: '411111'
+                cardFinalDigits: '1111'
+                expiryDate: '12/28'
+                brand: 'Visa'
+                tokenStatus: 0 # Undefined
+                actorId: null
           text/json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 6 # Tokenization
+                entryMode: 1 # Manual
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 456
+                token: null
+                merchantRequestId: 'MRTOKENREQ01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:15:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'WEBUI001'
+              validationKey: 'TOKENKEY101'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'cardholder@example.com'
+                cardHolderUniqId: 'CUST001'
+                brand: null
+              tokenInfo:
+                nayaxTokenId: null
+                cardBin: '411111'
+                cardFinalDigits: '1111'
+                expiryDate: '12/28'
+                brand: 'Visa'
+                tokenStatus: 0 # Undefined
+                actorId: null
           application/*+json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: '2025-12-31T23:59:59Z'
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 6 # Tokenization
+                entryMode: 1 # Manual
+                tokenModel: 1 # Permanent
+                platform: 1 # Web
+                isStoredCard: false
+                cvc: 456
+                token: null
+                merchantRequestId: 'MRTOKENREQ01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:15:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'WEBUI001'
+              validationKey: 'TOKENKEY101'
+              cardHolderInfo:
+                cardholderCountry: 'US'
+                paymentPageLan: 'en-US'
+                cardholderEmail: 'cardholder@example.com'
+                cardHolderUniqId: 'CUST001'
+                brand: null
+              tokenInfo:
+                nayaxTokenId: null
+                cardBin: '411111'
+                cardFinalDigits: '1111'
+                expiryDate: '12/28'
+                brand: 'Visa'
+                tokenStatus: 0 # Undefined
+                actorId: null
       responses:
         '200':
           description: Successful token retrieval response.
@@ -133,16 +956,58 @@ paths:
             text/plain:
               schema:
                 $ref: '#/components/schemas/TokenResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token retrieved successfully.'
+                  customDeclineCode: null
+                tokenInfo:
+                  nayaxTokenId: 'NYXTOK002'
+                  cardBin: '411111'
+                  cardFinalDigits: '1111'
+                  expiryDate: '12/28'
+                  brand: 'Visa'
+                  tokenStatus: 1 # Active
+                  actorId: 9876543210
             application/json:
               schema:
                 $ref: '#/components/schemas/TokenResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token retrieved successfully.'
+                  customDeclineCode: null
+                tokenInfo:
+                  nayaxTokenId: 'NYXTOK002'
+                  cardBin: '411111'
+                  cardFinalDigits: '1111'
+                  expiryDate: '12/28'
+                  brand: 'Visa'
+                  tokenStatus: 1 # Active
+                  actorId: 9876543210
             text/json:
               schema:
                 $ref: '#/components/schemas/TokenResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token retrieved successfully.'
+                  customDeclineCode: null
+                tokenInfo:
+                  nayaxTokenId: 'NYXTOK002'
+                  cardBin: '411111'
+                  cardFinalDigits: '1111'
+                  expiryDate: '12/28'
+                  brand: 'Visa'
+                  tokenStatus: 1 # Active
+                  actorId: 9876543210
   /get-transaction-by-session:
     post:
       tags:
-        - SdkApi
+        - Management
       summary: Retrieves transaction status by session information.
       requestBody:
         description: Request body to get transaction status by session.
@@ -151,15 +1016,123 @@ paths:
           application/json-patch+json:
             schema:
               $ref: '#/components/schemas/TransactionStatusRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: null
+                requestType: 8 # TransactionStatus
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 0 # Undefined
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: null
+                transactionId: null
+                transactionTimeUtc: null
+                isSaveTokenWithoutConsent: null
+              machineInfo:
+                machineId: 'KIOSK001'
+              validationKey: 'STATUSKEYABC'
+              transactionIdentifyerType: 1 # NayaxSessionId
+              sessionInfo:
+                nayaxSessionId: 'NYXSES001'
+                externalSessionId: null
+                expirationDate: null
+                additionalSessionData: null
           application/json:
             schema:
               $ref: '#/components/schemas/TransactionStatusRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: null
+                requestType: 8 # TransactionStatus
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 0 # Undefined
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: null
+                transactionId: null
+                transactionTimeUtc: null
+                isSaveTokenWithoutConsent: null
+              machineInfo:
+                machineId: 'KIOSK001'
+              validationKey: 'STATUSKEYABC'
+              transactionIdentifyerType: 1 # NayaxSessionId
+              sessionInfo:
+                nayaxSessionId: 'NYXSES001'
+                externalSessionId: null
+                expirationDate: null
+                additionalSessionData: null
           text/json:
             schema:
               $ref: '#/components/schemas/TransactionStatusRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: null
+                requestType: 8 # TransactionStatus
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 0 # Undefined
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: null
+                transactionId: null
+                transactionTimeUtc: null
+                isSaveTokenWithoutConsent: null
+              machineInfo:
+                machineId: 'KIOSK001'
+              validationKey: 'STATUSKEYABC'
+              transactionIdentifyerType: 1 # NayaxSessionId
+              sessionInfo:
+                nayaxSessionId: 'NYXSES001'
+                externalSessionId: null
+                expirationDate: null
+                additionalSessionData: null
           application/*+json:
             schema:
               $ref: '#/components/schemas/TransactionStatusRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: null
+                requestType: 8 # TransactionStatus
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 0 # Undefined
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: null
+                transactionId: null
+                transactionTimeUtc: null
+                isSaveTokenWithoutConsent: null
+              machineInfo:
+                machineId: 'KIOSK001'
+              validationKey: 'STATUSKEYABC'
+              transactionIdentifyerType: 1 # NayaxSessionId
+              sessionInfo:
+                nayaxSessionId: 'NYXSES001'
+                externalSessionId: null
+                expirationDate: null
+                additionalSessionData: null
       responses:
         '200':
           description: Successful transaction status retrieval response.
@@ -167,16 +1140,37 @@ paths:
             text/plain:
               schema:
                 $ref: '#/components/schemas/TransactionStatusResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Transaction status retrieved.'
+                  customDeclineCode: null
+                externalTransactionStatus: 5000 # Pending
             application/json:
               schema:
                 $ref: '#/components/schemas/TransactionStatusResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Transaction status retrieved.'
+                  customDeclineCode: null
+                externalTransactionStatus: 5000 # Pending
             text/json:
               schema:
                 $ref: '#/components/schemas/TransactionStatusResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Transaction status retrieved.'
+                  customDeclineCode: null
+                externalTransactionStatus: 5000 # Pending
   /delete-token:
     post:
       tags:
-        - SdkApi
+        - Token Management
       summary: Deletes an existing token.
       requestBody:
         description: Request body to delete a token.
@@ -185,15 +1179,135 @@ paths:
           application/json-patch+json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 7 # DeleteToken
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: 'MRDELTOKEN01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:20:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'ADMINUI001'
+              validationKey: 'DELKEYXYZ'
+              cardHolderInfo: null
+              tokenInfo:
+                nayaxTokenId: 'NYXTOK002'
+                cardBin: null
+                cardFinalDigits: null
+                expiryDate: null
+                brand: null
+                tokenStatus: 0 # Undefined
+                actorId: 9876543210
           application/json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 7 # DeleteToken
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: 'MRDELTOKEN01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:20:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'ADMINUI001'
+              validationKey: 'DELKEYXYZ'
+              cardHolderInfo: null
+              tokenInfo:
+                nayaxTokenId: 'NYXTOK002'
+                cardBin: null
+                cardFinalDigits: null
+                expiryDate: null
+                brand: null
+                tokenStatus: 0 # Undefined
+                actorId: 9876543210
           text/json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 7 # DeleteToken
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: 'MRDELTOKEN01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:20:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'ADMINUI001'
+              validationKey: 'DELKEYXYZ'
+              cardHolderInfo: null
+              tokenInfo:
+                nayaxTokenId: 'NYXTOK002'
+                cardBin: null
+                cardFinalDigits: null
+                expiryDate: null
+                brand: null
+                tokenStatus: 0 # Undefined
+                actorId: 9876543210
           application/*+json:
             schema:
               $ref: '#/components/schemas/TokenRequest'
+            example:
+              basicInfo:
+                sessionExpiration: null
+                redirectURL: null
+                amount: null
+                currency: null
+                countryCode: 'US'
+                requestType: 7 # DeleteToken
+                entryMode: 0 # Undefined
+                tokenModel: 0 # Undefined
+                platform: 1 # Web
+                isStoredCard: null
+                cvc: null
+                token: null
+                merchantRequestId: 'MRDELTOKEN01'
+                transactionId: null
+                transactionTimeUtc: '2025-08-28T10:20:00Z'
+                isSaveTokenWithoutConsent: false
+              machineInfo:
+                machineId: 'ADMINUI001'
+              validationKey: 'DELKEYXYZ'
+              cardHolderInfo: null
+              tokenInfo:
+                nayaxTokenId: 'NYXTOK002'
+                cardBin: null
+                cardFinalDigits: null
+                expiryDate: null
+                brand: null
+                tokenStatus: 0 # Undefined
+                actorId: 9876543210
       responses:
         '200':
           description: Successful token deletion response.
@@ -201,16 +1315,58 @@ paths:
             text/plain:
               schema:
                 $ref: '#/components/schemas/TokenResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token deleted successfully.'
+                  customDeclineCode: null
+                tokenInfo:
+                  nayaxTokenId: 'NYXTOK002'
+                  cardBin: '411111'
+                  cardFinalDigits: '1111'
+                  expiryDate: '12/28'
+                  brand: 'Visa'
+                  tokenStatus: 2 # Inactive
+                  actorId: 9876543210
             application/json:
               schema:
                 $ref: '#/components/schemas/TokenResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token deleted successfully.'
+                  customDeclineCode: null
+                tokenInfo:
+                  nayaxTokenId: 'NYXTOK002'
+                  cardBin: '411111'
+                  cardFinalDigits: '1111'
+                  expiryDate: '12/28'
+                  brand: 'Visa'
+                  tokenStatus: 2 # Inactive
+                  actorId: 9876543210
             text/json:
               schema:
                 $ref: '#/components/schemas/TokenResponse'
+              example:
+                status:
+                  verdict: 'Success'
+                  code: 200
+                  statusMessage: 'Token deleted successfully.'
+                  customDeclineCode: null
+                tokenInfo:
+                  nayaxTokenId: 'NYXTOK002'
+                  cardBin: '411111'
+                  cardFinalDigits: '1111'
+                  expiryDate: '12/28'
+                  brand: 'Visa'
+                  tokenStatus: 2 # Inactive
+                  actorId: 9876543210
   /validate-merchant:
     post:
       tags:
-        - SdkApi
+        - Management
       summary: Validates a merchant's credentials.
       requestBody:
         description: Request body to validate a merchant.
@@ -219,15 +1375,39 @@ paths:
           application/json-patch+json:
             schema:
               $ref: '#/components/schemas/ValidateMerchantRequest'
+            example:
+              tokenId: 12345
+              actorId: 'ACTOR987'
+              machineId: 'VALIDMACH01'
+              random: 'RANDOMSTRING123'
+              cipher: 'CIPHERTEXTABC'
           application/json:
             schema:
               $ref: '#/components/schemas/ValidateMerchantRequest'
+            example:
+              tokenId: 12345
+              actorId: 'ACTOR987'
+              machineId: 'VALIDMACH01'
+              random: 'RANDOMSTRING123'
+              cipher: 'CIPHERTEXTABC'
           text/json:
             schema:
               $ref: '#/components/schemas/ValidateMerchantRequest'
+            example:
+              tokenId: 12345
+              actorId: 'ACTOR987'
+              machineId: 'VALIDMACH01'
+              random: 'RANDOMSTRING123'
+              cipher: 'CIPHERTEXTABC'
           application/*+json:
             schema:
               $ref: '#/components/schemas/ValidateMerchantRequest'
+            example:
+              tokenId: 12345
+              actorId: 'ACTOR987'
+              machineId: 'VALIDMACH01'
+              random: 'RANDOMSTRING123'
+              cipher: 'CIPHERTEXTABC'
       responses:
         '200':
           description: Successful merchant validation response.
@@ -235,16 +1415,31 @@ paths:
             text/plain:
               schema:
                 $ref: '#/components/schemas/Status'
+              example:
+                verdict: 'Success'
+                code: 200
+                statusMessage: 'Merchant validated.'
+                customDeclineCode: null
             application/json:
               schema:
                 $ref: '#/components/schemas/Status'
+              example:
+                verdict: 'Success'
+                code: 200
+                statusMessage: 'Merchant validated.'
+                customDeclineCode: null
             text/json:
               schema:
                 $ref: '#/components/schemas/Status'
+              example:
+                verdict: 'Success'
+                code: 200
+                statusMessage: 'Merchant validated.'
+                customDeclineCode: null
   /test/connection:
     get:
       tags:
-        - Test
+        - Management
       summary: Tests the connection to the SDK API.
       responses:
         '200':
@@ -254,14 +1449,17 @@ paths:
               schema:
                 type: string
                 description: A string indicating the connection status.
+              example: 'Connection successful'
             application/json:
               schema:
                 type: string
                 description: A string indicating the connection status.
+              example: 'Connection successful'
             text/json:
               schema:
                 type: string
                 description: A string indicating the connection status.
+              example: 'Connection successful'
 components:
   schemas:
     AdditionalInfo:
@@ -272,10 +1470,12 @@ components:
           type: string
           nullable: true
           description: Any extra data associated with the transaction.
+          example: '{"key":"value"}'
         additionalReceiptData:
           type: string
           nullable: true
           description: Additional data to be printed on the receipt.
+          example: 'Customer loyalty points: 10'
       additionalProperties: false
     AppInfo:
       type: object
@@ -287,15 +1487,20 @@ components:
             type: string
           nullable: true
           description: Key-value pairs of provider-specific credentials.
+          example:
+            api_key: 'your_api_key'
+            secret: 'your_api_secret'
         billingProviderId:
           type: integer
           format: int32
           nullable: true
           description: Identifier for the billing provider.
+          example: 1
         appVersion:
           type: string
           nullable: true
           description: Version of the application.
+          example: '1.0.0'
       additionalProperties: false
     BasicInfo:
       type: object
@@ -306,65 +1511,81 @@ components:
           format: date-time
           nullable: true
           description: Date and time when the session expires in UTC.
+          example: '2025-12-31T23:59:59Z'
         redirectURL:
           type: string
           nullable: true
           description: URL to redirect to after a transaction.
+          example: 'https://your-merchant.com/callback'
         amount:
           type: number
           format: double
           nullable: true
           description: The transaction amount.
+          example: 150.75
         currency:
           type: string
           nullable: true
           description: The currency of the transaction (e.g., "USD", "EUR").
+          example: 'USD'
         countryCode:
           type: string
           nullable: true
           description: The country code (e.g., "US", "BR").
+          example: 'US'
         requestType:
           $ref: '#/components/schemas/RequestType'
           description: The type of request being made.
+          example: 1 # Sale
         entryMode:
           $ref: '#/components/schemas/EntryMode'
           description: The method by which the card data was entered.
+          example: 4 # Contactless
         tokenModel:
           $ref: '#/components/schemas/TokenModel'
           description: The model or type of token being used.
+          example: 1 # Permanent
         platform:
           $ref: '#/components/schemas/Platform'
           description: The platform from which the request originated.
+          example: 1 # Web
         isStoredCard:
           type: boolean
           nullable: true
           description: Indicates if the card is a stored card.
+          example: false
         cvc:
           type: integer
           format: int32
           nullable: true
           description: The Card Verification Value (CVC) of the card.
+          example: 123
         token:
           type: string
           nullable: true
           description: The payment token.
+          example: 'tok_abcdef1234567890'
         merchantRequestId:
           type: string
           nullable: true
           description: Unique ID generated by the merchant for the request.
+          example: 'MERCHANTREQID_001'
         transactionId:
           type: string
           nullable: true
           description: Unique ID for the transaction.
+          example: 'TXN_ABCDEF12345'
         transactionTimeUtc:
           type: string
           format: date-time
           nullable: true
           description: Date and time when the transaction occurred in UTC.
+          example: '2025-08-28T14:30:00Z'
         isSaveTokenWithoutConsent:
           type: boolean
           nullable: true
           description: Indicates if the token should be saved without explicit consent.
+          example: false
       additionalProperties: false
     CardHolderInfo:
       type: object
@@ -374,22 +1595,27 @@ components:
           type: string
           nullable: true
           description: The country of the cardholder.
+          example: 'US'
         paymentPageLan:
           type: string
           nullable: true
           description: The language of the payment page.
+          example: 'en-US'
         cardholderEmail:
           type: string
           nullable: true
           description: The email address of the cardholder.
+          example: 'customer@example.com'
         cardHolderUniqId:
           type: string
           nullable: true
           description: A unique identifier for the cardholder.
+          example: 'CUST-UUID-12345'
         brand:
           type: string
           nullable: true
           description: The brand of the card (e.g., "Visa", "Mastercard").
+          example: 'Visa'
       additionalProperties: false
     EntryMode:
       enum:
@@ -401,6 +1627,7 @@ components:
       type: integer
       format: int32
       description: The method by which the card data was entered.
+      example: 4
     ExternalTransactionStatus:
       enum:
         - 12 # Approved
@@ -417,6 +1644,7 @@ components:
       type: integer
       format: int32
       description: Status codes from the external transaction system.
+      example: 12
     InitializeRequest:
       type: object
       description: Request body to initialize a transaction session.
@@ -431,6 +1659,7 @@ components:
           type: string
           nullable: true
           description: Key used for validation.
+          example: 'YOUR_VALIDATION_KEY'
         cardHolderInfo:
           $ref: '#/components/schemas/CardHolderInfo'
           description: Information about the cardholder.
@@ -441,6 +1670,7 @@ components:
           type: string
           nullable: true
           description: Information about the user's browser, if applicable.
+          example: 'User-Agent: Mozilla/5.0...'
       additionalProperties: false
     InitializeResponse:
       type: object
@@ -467,6 +1697,7 @@ components:
           type: string
           nullable: true
           description: Unique identifier for the machine.
+          example: 'MACHINE-XYZ-789'
       additionalProperties: false
     PaymentInfo:
       type: object
@@ -477,37 +1708,45 @@ components:
           format: double
           nullable: true
           description: The amount of the payment.
+          example: 150.75
         authAmount:
           type: number
           format: double
           nullable: true
           description: The authorized amount for the payment.
+          example: 150.75
         currency:
           type: string
           nullable: true
           description: The currency of the payment.
+          example: 'USD'
         nayaxTokenId:
           type: string
           nullable: true
           description: Nayax-specific token ID.
+          example: 'NYXTK_987654'
         siteId:
           type: integer
           format: int32
           nullable: true
           description: Identifier for the site where the payment occurred.
+          example: 101
         providerTransactionId:
           type: string
           nullable: true
           description: Transaction ID from the payment provider.
+          example: 'PROVTRN_ABC123'
         providerExternalData:
           type: string
           nullable: true
           description: External data provided by the payment provider.
+          example: '{"gateway_fee":0.50}'
         decimalPlace:
           type: integer
           format: int32
           nullable: true
           description: Number of decimal places for the currency.
+          example: 2
       additionalProperties: false
     Platform:
       enum:
@@ -517,6 +1756,7 @@ components:
       type: integer
       format: int32
       description: The platform from which the request originated.
+      example: 1
     RequestType:
       enum:
         - 0 # Undefined
@@ -533,6 +1773,7 @@ components:
       type: integer
       format: int32
       description: The type of transaction or operation being performed.
+      example: 1
     SessionInfo:
       type: object
       description: Information related to a transaction session.
@@ -541,19 +1782,23 @@ components:
           type: string
           nullable: true
           description: Unique identifier for the Nayax session.
+          example: 'NYXSES_ABC123DEF456'
         externalSessionId:
           type: string
           nullable: true
           description: External identifier for the session.
+          example: 'EXTSES_GHI789JKL012'
         expirationDate:
           type: string
           format: date-time
           nullable: true
           description: The date and time when the session expires.
+          example: '2025-08-28T15:30:00Z'
         additionalSessionData:
           type: string
           nullable: true
           description: Any additional data related to the session.
+          example: '{"user_level":"premium"}'
       additionalProperties: false
     Status:
       type: object
@@ -563,18 +1808,22 @@ components:
           type: string
           nullable: true
           description: A textual description of the operation's outcome (e.g., "Success", "Declined").
+          example: 'Success'
         code:
           type: integer
           format: int32
           description: Numeric status code for the operation.
+          example: 200
         statusMessage:
           type: string
           nullable: true
           description: A detailed message explaining the status.
+          example: 'Operation completed successfully.'
         customDeclineCode:
           type: string
           nullable: true
           description: A custom decline code provided by the merchant or system.
+          example: 'DCL001'
       additionalProperties: false
     TokenInfo:
       type: object
@@ -584,30 +1833,37 @@ components:
           type: string
           nullable: true
           description: The unique identifier for the Nayax token.
+          example: 'NYXTK_1234567890'
         cardBin:
           type: string
           nullable: true
           description: The Bank Identification Number (BIN) of the card.
+          example: '411111'
         cardFinalDigits:
           type: string
           nullable: true
           description: The last four digits of the card.
+          example: '1111'
         expiryDate:
           type: string
           nullable: true
           description: The expiration date of the card token.
+          example: '12/28'
         brand:
           type: string
           nullable: true
           description: The brand of the card associated with the token.
+          example: 'Visa'
         tokenStatus:
           $ref: '#/components/schemas/TokenStatus'
           description: The current status of the token.
+          example: 1 # Active
         actorId:
           type: integer
           format: int64
           nullable: true
           description: Identifier for the actor associated with the token.
+          example: 1234567890
       additionalProperties: false
     TokenModel:
       enum:
@@ -617,6 +1873,7 @@ components:
       type: integer
       format: int32
       description: The model or type of token.
+      example: 1
     TokenRequest:
       type: object
       description: Request body for token-related operations (get, delete).
@@ -631,6 +1888,7 @@ components:
           type: string
           nullable: true
           description: Key for validating the request.
+          example: 'TOKEN_VALID_KEY'
         cardHolderInfo:
           $ref: '#/components/schemas/CardHolderInfo'
           description: Cardholder's personal information.
@@ -658,6 +1916,7 @@ components:
       type: integer
       format: int32
       description: The status of a payment token.
+      example: 1
     TransactionIdentifyerType:
       enum:
         - 0 # Undefined
@@ -665,6 +1924,7 @@ components:
       type: integer
       format: int32
       description: Specifies the type of identifier used for a transaction.
+      example: 1
     TransactionRequest:
       type: object
       description: Request body for transaction-related operations (charge, close).
@@ -679,6 +1939,7 @@ components:
           type: string
           nullable: true
           description: Key for validating the request.
+          example: 'TXN_VALID_KEY'
         cardHolderInfo:
           $ref: '#/components/schemas/CardHolderInfo'
           description: Cardholder's personal information.
@@ -689,6 +1950,7 @@ components:
           type: integer
           format: int32
           description: The ID of the original transaction for operations like refunds or voids.
+          example: 54321
         paymentInfo:
           $ref: '#/components/schemas/PaymentInfo'
           description: Detailed payment information.
@@ -721,6 +1983,7 @@ components:
           type: string
           nullable: true
           description: Key for validating the request.
+          example: 'STATUS_VALID_KEY'
         transactionIdentifyerType:
           $ref: '#/components/schemas/TransactionIdentifyerType'
           description: The type of identifier used for the transaction query.
@@ -748,22 +2011,27 @@ components:
           format: int32
           nullable: true
           description: The token ID for merchant validation.
+          example: 123
         actorId:
           type: string
           nullable: true
           description: Identifier for the actor performing the validation.
+          example: 'ACTOR-123'
         machineId:
           type: string
           nullable: true
           description: Identifier for the machine involved in validation.
+          example: 'POS-001'
         random:
           type: string
           nullable: true
           description: A random string used for security.
+          example: 'random_string_xyz'
         cipher:
           type: string
           nullable: true
           description: The cipher string used for encryption.
+          example: 'encrypted_data_abc'
       additionalProperties: false
 security:
   - {}
