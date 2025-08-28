@@ -1,0 +1,769 @@
+openapi: 3.0.1
+info:
+  title: SDK.Api
+  version: v1
+paths:
+  /initialize:
+    post:
+      tags:
+        - SdkApi
+      summary: Initializes a new transaction session.
+      requestBody:
+        description: Request body to initialize a transaction.
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              $ref: '#/components/schemas/InitializeRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InitializeRequest'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/InitializeRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/InitializeRequest'
+      responses:
+        '200':
+          description: Successful initialization response.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/InitializeResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InitializeResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/InitializeResponse'
+  /charge-token:
+    post:
+      tags:
+        - SdkApi
+      summary: Charges a token for a transaction.
+      requestBody:
+        description: Request body to charge a token.
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+      responses:
+        '200':
+          description: Successful token charge response.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+  /close-transaction:
+    post:
+      tags:
+        - SdkApi
+      summary: Closes an existing transaction.
+      requestBody:
+        description: Request body to close a transaction.
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/TransactionRequest'
+      responses:
+        '200':
+          description: Successful transaction closure response.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/TransactionResponse'
+  /get-card-token:
+    post:
+      tags:
+        - SdkApi
+      summary: Retrieves a card token.
+      requestBody:
+        description: Request body to get a card token.
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+      responses:
+        '200':
+          description: Successful token retrieval response.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+  /get-transaction-by-session:
+    post:
+      tags:
+        - SdkApi
+      summary: Retrieves transaction status by session information.
+      requestBody:
+        description: Request body to get transaction status by session.
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              $ref: '#/components/schemas/TransactionStatusRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionStatusRequest'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/TransactionStatusRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/TransactionStatusRequest'
+      responses:
+        '200':
+          description: Successful transaction status retrieval response.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/TransactionStatusResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionStatusResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/TransactionStatusResponse'
+  /delete-token:
+    post:
+      tags:
+        - SdkApi
+      summary: Deletes an existing token.
+      requestBody:
+        description: Request body to delete a token.
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/TokenRequest'
+      responses:
+        '200':
+          description: Successful token deletion response.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+  /validate-merchant:
+    post:
+      tags:
+        - SdkApi
+      summary: Validates a merchant's credentials.
+      requestBody:
+        description: Request body to validate a merchant.
+        required: true
+        content:
+          application/json-patch+json:
+            schema:
+              $ref: '#/components/schemas/ValidateMerchantRequest'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidateMerchantRequest'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/ValidateMerchantRequest'
+          application/*+json:
+            schema:
+              $ref: '#/components/schemas/ValidateMerchantRequest'
+      responses:
+        '200':
+          description: Successful merchant validation response.
+          content:
+            text/plain:
+              schema:
+                $ref: '#/components/schemas/Status'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/Status'
+  /test/connection:
+    get:
+      tags:
+        - Test
+      summary: Tests the connection to the SDK API.
+      responses:
+        '200':
+          description: Successful connection test response.
+          content:
+            text/plain:
+              schema:
+                type: string
+                description: A string indicating the connection status.
+            application/json:
+              schema:
+                type: string
+                description: A string indicating the connection status.
+            text/json:
+              schema:
+                type: string
+                description: A string indicating the connection status.
+components:
+  schemas:
+    AdditionalInfo:
+      type: object
+      description: Additional information related to a transaction.
+      properties:
+        additionalData:
+          type: string
+          nullable: true
+          description: Any extra data associated with the transaction.
+        additionalReceiptData:
+          type: string
+          nullable: true
+          description: Additional data to be printed on the receipt.
+      additionalProperties: false
+    AppInfo:
+      type: object
+      description: Information about the application interacting with the SDK.
+      properties:
+        providerCredentials:
+          type: object
+          additionalProperties:
+            type: string
+          nullable: true
+          description: Key-value pairs of provider-specific credentials.
+        billingProviderId:
+          type: integer
+          format: int32
+          nullable: true
+          description: Identifier for the billing provider.
+        appVersion:
+          type: string
+          nullable: true
+          description: Version of the application.
+      additionalProperties: false
+    BasicInfo:
+      type: object
+      description: Fundamental information for a transaction or token operation.
+      properties:
+        sessionExpiration:
+          type: string
+          format: date-time
+          nullable: true
+          description: Date and time when the session expires in UTC.
+        redirectURL:
+          type: string
+          nullable: true
+          description: URL to redirect to after a transaction.
+        amount:
+          type: number
+          format: double
+          nullable: true
+          description: The transaction amount.
+        currency:
+          type: string
+          nullable: true
+          description: The currency of the transaction (e.g., "USD", "EUR").
+        countryCode:
+          type: string
+          nullable: true
+          description: The country code (e.g., "US", "BR").
+        requestType:
+          $ref: '#/components/schemas/RequestType'
+          description: The type of request being made.
+        entryMode:
+          $ref: '#/components/schemas/EntryMode'
+          description: The method by which the card data was entered.
+        tokenModel:
+          $ref: '#/components/schemas/TokenModel'
+          description: The model or type of token being used.
+        platform:
+          $ref: '#/components/schemas/Platform'
+          description: The platform from which the request originated.
+        isStoredCard:
+          type: boolean
+          nullable: true
+          description: Indicates if the card is a stored card.
+        cvc:
+          type: integer
+          format: int32
+          nullable: true
+          description: The Card Verification Value (CVC) of the card.
+        token:
+          type: string
+          nullable: true
+          description: The payment token.
+        merchantRequestId:
+          type: string
+          nullable: true
+          description: Unique ID generated by the merchant for the request.
+        transactionId:
+          type: string
+          nullable: true
+          description: Unique ID for the transaction.
+        transactionTimeUtc:
+          type: string
+          format: date-time
+          nullable: true
+          description: Date and time when the transaction occurred in UTC.
+        isSaveTokenWithoutConsent:
+          type: boolean
+          nullable: true
+          description: Indicates if the token should be saved without explicit consent.
+      additionalProperties: false
+    CardHolderInfo:
+      type: object
+      description: Information about the cardholder.
+      properties:
+        cardholderCountry:
+          type: string
+          nullable: true
+          description: The country of the cardholder.
+        paymentPageLan:
+          type: string
+          nullable: true
+          description: The language of the payment page.
+        cardholderEmail:
+          type: string
+          nullable: true
+          description: The email address of the cardholder.
+        cardHolderUniqId:
+          type: string
+          nullable: true
+          description: A unique identifier for the cardholder.
+        brand:
+          type: string
+          nullable: true
+          description: The brand of the card (e.g., "Visa", "Mastercard").
+      additionalProperties: false
+    EntryMode:
+      enum:
+        - 0 # Undefined
+        - 1 # Manual
+        - 2 # Swiped
+        - 3 # Chip
+        - 4 # Contactless
+      type: integer
+      format: int32
+      description: The method by which the card data was entered.
+    ExternalTransactionStatus:
+      enum:
+        - 12 # Approved
+        - 19 # Declined
+        - 22 # Expired
+        - 53 # Processing
+        - 62 # PartiallyApproved
+        - 64 # Refunded
+        - 113 # Voided
+        - 250 # Error
+        - 5000 # Pending
+        - 5001 # Settled
+        - 5002 # Failed
+      type: integer
+      format: int32
+      description: Status codes from the external transaction system.
+    InitializeRequest:
+      type: object
+      description: Request body to initialize a transaction session.
+      properties:
+        basicInfo:
+          $ref: '#/components/schemas/BasicInfo'
+          description: Basic transaction information.
+        machineInfo:
+          $ref: '#/components/schemas/MachineInfo'
+          description: Information about the machine initiating the transaction.
+        validationKey:
+          type: string
+          nullable: true
+          description: Key used for validation.
+        cardHolderInfo:
+          $ref: '#/components/schemas/CardHolderInfo'
+          description: Information about the cardholder.
+        additionalInfo:
+          $ref: '#/components/schemas/AdditionalInfo'
+          description: Additional details for the transaction.
+        browserInfo:
+          type: string
+          nullable: true
+          description: Information about the user's browser, if applicable.
+      additionalProperties: false
+    InitializeResponse:
+      type: object
+      description: Response body after successfully initializing a transaction session.
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+          description: The status of the initialization request.
+        paymentInfo:
+          $ref: '#/components/schemas/PaymentInfo'
+          description: Details regarding the payment.
+        sessionInfo:
+          $ref: '#/components/schemas/SessionInfo'
+          description: Information about the created session.
+        appInfo:
+          $ref: '#/components/schemas/AppInfo'
+          description: Application-specific information.
+      additionalProperties: false
+    MachineInfo:
+      type: object
+      description: Information about the machine involved in the transaction.
+      properties:
+        machineId:
+          type: string
+          nullable: true
+          description: Unique identifier for the machine.
+      additionalProperties: false
+    PaymentInfo:
+      type: object
+      description: Detailed payment information.
+      properties:
+        amount:
+          type: number
+          format: double
+          nullable: true
+          description: The amount of the payment.
+        authAmount:
+          type: number
+          format: double
+          nullable: true
+          description: The authorized amount for the payment.
+        currency:
+          type: string
+          nullable: true
+          description: The currency of the payment.
+        nayaxTokenId:
+          type: string
+          nullable: true
+          description: Nayax-specific token ID.
+        siteId:
+          type: integer
+          format: int32
+          nullable: true
+          description: Identifier for the site where the payment occurred.
+        providerTransactionId:
+          type: string
+          nullable: true
+          description: Transaction ID from the payment provider.
+        providerExternalData:
+          type: string
+          nullable: true
+          description: External data provided by the payment provider.
+        decimalPlace:
+          type: integer
+          format: int32
+          nullable: true
+          description: Number of decimal places for the currency.
+      additionalProperties: false
+    Platform:
+      enum:
+        - 0 # Undefined
+        - 1 # Web
+        - 2 # Mobile
+      type: integer
+      format: int32
+      description: The platform from which the request originated.
+    RequestType:
+      enum:
+        - 0 # Undefined
+        - 1 # Sale
+        - 2 # Refund
+        - 3 # Void
+        - 4 # Capture
+        - 5 # Auth
+        - 6 # Tokenization
+        - 7 # DeleteToken
+        - 8 # TransactionStatus
+        - 9 # ValidateMerchant
+        - 10 # Initialize
+      type: integer
+      format: int32
+      description: The type of transaction or operation being performed.
+    SessionInfo:
+      type: object
+      description: Information related to a transaction session.
+      properties:
+        nayaxSessionId:
+          type: string
+          nullable: true
+          description: Unique identifier for the Nayax session.
+        externalSessionId:
+          type: string
+          nullable: true
+          description: External identifier for the session.
+        expirationDate:
+          type: string
+          format: date-time
+          nullable: true
+          description: The date and time when the session expires.
+        additionalSessionData:
+          type: string
+          nullable: true
+          description: Any additional data related to the session.
+      additionalProperties: false
+    Status:
+      type: object
+      description: The status of an API operation.
+      properties:
+        verdict:
+          type: string
+          nullable: true
+          description: A textual description of the operation's outcome (e.g., "Success", "Declined").
+        code:
+          type: integer
+          format: int32
+          description: Numeric status code for the operation.
+        statusMessage:
+          type: string
+          nullable: true
+          description: A detailed message explaining the status.
+        customDeclineCode:
+          type: string
+          nullable: true
+          description: A custom decline code provided by the merchant or system.
+      additionalProperties: false
+    TokenInfo:
+      type: object
+      description: Details about a payment token.
+      properties:
+        nayaxTokenId:
+          type: string
+          nullable: true
+          description: The unique identifier for the Nayax token.
+        cardBin:
+          type: string
+          nullable: true
+          description: The Bank Identification Number (BIN) of the card.
+        cardFinalDigits:
+          type: string
+          nullable: true
+          description: The last four digits of the card.
+        expiryDate:
+          type: string
+          nullable: true
+          description: The expiration date of the card token.
+        brand:
+          type: string
+          nullable: true
+          description: The brand of the card associated with the token.
+        tokenStatus:
+          $ref: '#/components/schemas/TokenStatus'
+          description: The current status of the token.
+        actorId:
+          type: integer
+          format: int64
+          nullable: true
+          description: Identifier for the actor associated with the token.
+      additionalProperties: false
+    TokenModel:
+      enum:
+        - 0 # Undefined
+        - 1 # Permanent
+        - 2 # OneTime
+      type: integer
+      format: int32
+      description: The model or type of token.
+    TokenRequest:
+      type: object
+      description: Request body for token-related operations (get, delete).
+      properties:
+        basicInfo:
+          $ref: '#/components/schemas/BasicInfo'
+          description: Basic transaction information.
+        machineInfo:
+          $ref: '#/components/schemas/MachineInfo'
+          description: Information about the machine.
+        validationKey:
+          type: string
+          nullable: true
+          description: Key for validating the request.
+        cardHolderInfo:
+          $ref: '#/components/schemas/CardHolderInfo'
+          description: Cardholder's personal information.
+        tokenInfo:
+          $ref: '#/components/schemas/TokenInfo'
+          description: Token-specific information.
+      additionalProperties: false
+    TokenResponse:
+      type: object
+      description: Response body for token-related operations.
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+          description: The status of the token operation.
+        tokenInfo:
+          $ref: '#/components/schemas/TokenInfo'
+          description: Details of the token involved in the operation.
+      additionalProperties: false
+    TokenStatus:
+      enum:
+        - 0 # Undefined
+        - 1 # Active
+        - 2 # Inactive
+        - 3 # Expired
+      type: integer
+      format: int32
+      description: The status of a payment token.
+    TransactionIdentifyerType:
+      enum:
+        - 0 # Undefined
+        - 1 # NayaxSessionId
+      type: integer
+      format: int32
+      description: Specifies the type of identifier used for a transaction.
+    TransactionRequest:
+      type: object
+      description: Request body for transaction-related operations (charge, close).
+      properties:
+        basicInfo:
+          $ref: '#/components/schemas/BasicInfo'
+          description: Basic transaction information.
+        machineInfo:
+          $ref: '#/components/schemas/MachineInfo'
+          description: Information about the machine.
+        validationKey:
+          type: string
+          nullable: true
+          description: Key for validating the request.
+        cardHolderInfo:
+          $ref: '#/components/schemas/CardHolderInfo'
+          description: Cardholder's personal information.
+        additionalInfo:
+          $ref: '#/components/schemas/AdditionalInfo'
+          description: Additional details for the transaction.
+        originalTransactionId:
+          type: integer
+          format: int32
+          description: The ID of the original transaction for operations like refunds or voids.
+        paymentInfo:
+          $ref: '#/components/schemas/PaymentInfo'
+          description: Detailed payment information.
+      additionalProperties: false
+    TransactionResponse:
+      type: object
+      description: Response body for transaction-related operations.
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+          description: The status of the transaction.
+        basicInfo:
+          $ref: '#/components/schemas/BasicInfo'
+          description: Basic transaction information returned.
+        paymentInfo:
+          $ref: '#/components/schemas/PaymentInfo'
+          description: Detailed payment information returned.
+      additionalProperties: false
+    TransactionStatusRequest:
+      type: object
+      description: Request body to query the status of a transaction.
+      properties:
+        basicInfo:
+          $ref: '#/components/schemas/BasicInfo'
+          description: Basic transaction information.
+        machineInfo:
+          $ref: '#/components/schemas/MachineInfo'
+          description: Information about the machine.
+        validationKey:
+          type: string
+          nullable: true
+          description: Key for validating the request.
+        transactionIdentifyerType:
+          $ref: '#/components/schemas/TransactionIdentifyerType'
+          description: The type of identifier used for the transaction query.
+        sessionInfo:
+          $ref: '#/components/schemas/SessionInfo'
+          description: Session-related information.
+      additionalProperties: false
+    TransactionStatusResponse:
+      type: object
+      description: Response body containing the status of a transaction.
+      properties:
+        status:
+          $ref: '#/components/schemas/Status'
+          description: The status of the transaction query.
+        externalTransactionStatus:
+          $ref: '#/components/schemas/ExternalTransactionStatus'
+          description: The status of the transaction from the external system.
+      additionalProperties: false
+    ValidateMerchantRequest:
+      type: object
+      description: Request body to validate merchant credentials.
+      properties:
+        tokenId:
+          type: integer
+          format: int32
+          nullable: true
+          description: The token ID for merchant validation.
+        actorId:
+          type: string
+          nullable: true
+          description: Identifier for the actor performing the validation.
+        machineId:
+          type: string
+          nullable: true
+          description: Identifier for the machine involved in validation.
+        random:
+          type: string
+          nullable: true
+          description: A random string used for security.
+        cipher:
+          type: string
+          nullable: true
+          description: The cipher string used for encryption.
+      additionalProperties: false
+security:
+  - {}
